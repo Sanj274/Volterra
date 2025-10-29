@@ -1,0 +1,20 @@
+# Python ML model files (not needed for deployment)
+ml-battery-health/*.png
+ml-battery-health/*.ipynb
+ml-battery-health/ev_battery_charging_data.csv
+ml-maintenance-cost/*.png
+ml-maintenance-cost/electric_vehicle_analytics.csv
+
+# Node modules
+node_modules/
+
+# Build outputs
+.next/
+out/
+
+# Development files
+.env*.local
+.DS_Store
+*.log
+
+

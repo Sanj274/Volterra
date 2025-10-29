@@ -1,0 +1,13 @@
+{
+  "buildCommand": "pnpm run build",
+  "devCommand": "pnpm run dev",
+  "installCommand": "pnpm install --no-frozen-lockfile",
+  "framework": "nextjs",
+  "outputDirectory": ".next",
+  "regions": ["bom1"],
+  "env": {
+    "NODE_ENV": "production"
+  }
+}
+
+

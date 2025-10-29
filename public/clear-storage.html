@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clear Storage - Volterra</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background: #2563eb;
+        }
+        .danger {
+            background: #ef4444;
+        }
+        .danger:hover {
+            background: #dc2626;
+        }
+        .success {
+            background: #10b981;
+            padding: 10px;
+            border-radius: 6px;
+            margin: 10px 0;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Volterra Storage Manager</h1>
+        <p>Use these tools to manage your localStorage data:</p>
+        
+        <div>
+            <h3>Clear All Data</h3>
+            <p>This will remove ALL charging history and settings.</p>
+            <button class="danger" onclick="clearAll()">Clear All Data</button>
+        </div>
+        
+        <div style="margin-top: 20px;">
+            <h3>View Current Data</h3>
+            <button onclick="viewData()">Show Data</button>
+        </div>
+        
+        <div id="success" class="success">✅ Operation completed!</div>
+        <div id="data" style="margin-top: 20px; padding: 10px; background: #f9f9f9; border-radius: 6px; font-family: monospace; font-size: 12px; max-height: 400px; overflow-y: auto;"></div>
+        
+        <div style="margin-top: 30px;">
+            <a href="/" style="color: #3b82f6; text-decoration: none;">← Back to Volterra</a>
+        </div>
+    </div>
+
+    <script>
+        function clearAll() {
+            if (confirm('Are you sure you want to clear ALL data? This cannot be undone!')) {
+                localStorage.clear();
+                showSuccess();
+                document.getElementById('data').innerHTML = '<em>All data cleared</em>';
+            }
+        }
+
+        function viewData() {
+            const data = {
+                chargingHistory: JSON.parse(localStorage.getItem('chargingHistory') || '[]'),
+                userSettings: JSON.parse(localStorage.getItem('userSettings') || '{}'),
+                currentUser: JSON.parse(localStorage.getItem('currentUser') || '{}'),
+                batteryHealthData: JSON.parse(localStorage.getItem('batteryHealthData') || '{}'),
+                thingSpeakConfig: JSON.parse(localStorage.getItem('thingSpeakConfig') || '{}'),
+            };
+            document.getElementById('data').innerHTML = '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+        }
+
+        function showSuccess() {
+            const el = document.getElementById('success');
+            el.style.display = 'block';
+            setTimeout(() => {
+                el.style.display = 'none';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
+
