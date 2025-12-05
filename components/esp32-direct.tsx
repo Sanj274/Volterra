@@ -6,7 +6,7 @@ import { RefreshCw, ExternalLink } from "lucide-react"
 import { useToast } from "@/components/ui/use-toast"
 
 export function ESP32Direct() {
-  const esp32IP = "10.96.50.191" // Fixed IP from user's ESP32
+  const esp32IP = "10.153.36.162" // Fixed IP from user's ESP32
   const [iframeKey, setIframeKey] = useState(0)
   const { toast } = useToast()
 

@@ -31,8 +31,8 @@ export function Navigation({ currentPage, onPageChange, onLogout }: NavigationPr
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   const navItems = [
-    { id: "home", label: "Calculator", icon: Calculator },
-    { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
+    // { id: "home", label: "Calculator", icon: Calculator },
+    { id: "home", label: "Dashboard", icon: LayoutDashboard },
     { id: "history", label: "History", icon: History },
     { id: "stats", label: "Statistics", icon: BarChart3 },
     { id: "ml-health", label: "AI Health", icon: Brain },

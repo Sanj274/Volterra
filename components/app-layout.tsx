@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Calculator } from "@/components/calculator"
+// import { Calculator } from "@/components/calculator"
 import { History } from "@/components/history"
 import { Settings } from "@/components/settings"
 import { CostComparison } from "@/components/cost-comparison"
@@ -26,7 +26,7 @@ export function AppLayout({ onLogout }: AppLayoutProps) {
       <Navigation currentPage={currentPage} onPageChange={setCurrentPage} onLogout={onLogout} />
 
       <main className="container mx-auto px-4 py-8">
-        {currentPage === "home" && <Calculator />}
+        {currentPage === "home" && <ESP32Direct />}
         {currentPage === "dashboard" && <ESP32Direct />}
         {currentPage === "history" && <History />}
         {currentPage === "comparison" && <CostComparison />}
